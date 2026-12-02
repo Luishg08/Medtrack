@@ -1,0 +1,471 @@
+1
+00:00:00,000 --> 00:00:02,940
+¿Sabías que la distribución de medicamentos en un
+
+2
+00:00:02,940 --> 00:00:05,920
+hospital por pacientes se puede demorar de 3 a
+
+3
+00:00:05,920 --> 00:00:08,623
+8 minutos? En el hospital Juan Luis, identificamos
+
+4
+00:00:08,623 --> 00:00:10,983
+que no existe un mecanismo automatizado que
+
+5
+00:00:10,983 --> 00:00:12,943
+verifique tres críticas cosas del proceso,
+
+6
+00:00:13,563 --> 00:00:16,083
+qué medicamento llegó, en qué temperatura y humedad
+
+7
+00:00:16,083 --> 00:00:18,023
+está y si realmente llegó a la habitación
+
+8
+00:00:18,023 --> 00:00:20,780
+correcta. Por esta falta de control,
+
+9
+00:00:21,120 --> 00:00:24,640
+generar retrasos y problemas en la entrega de
+
+10
+00:00:24,640 --> 00:00:27,300
+medicamentos, nace este proyecto MEDTRACK,
+
+11
+00:00:27,360 --> 00:00:29,620
+desarrollado por mi compañero Luis Miguel y por
+
+12
+00:00:29,620 --> 00:00:32,800
+mi persona Juan José, para automatizar y asegurar
+
+13
+00:00:32,800 --> 00:00:35,310
+todo el correcto cumplimiento de esta cadena.
+
+14
+00:00:35,330 --> 00:00:38,630
+Aquí tenemos presente el prototipo funcional
+
+15
+00:00:38,630 --> 00:00:41,830
+de MEDTRACK, primero que todo el proyecto se
+
+16
+00:00:41,830 --> 00:00:45,030
+hizo con ESPP32
+
+17
+00:00:45,030 --> 00:00:47,970
+para el microcontrolador que maneja todo nuestro
+
+18
+00:00:47,970 --> 00:00:48,430
+programa,
+
+19
+00:00:48,970 --> 00:00:51,850
+tenemos primero que todo un sensor RFID que
+
+20
+00:00:51,850 --> 00:00:53,870
+es el que identifica los medicamentos del que
+
+21
+00:00:53,870 --> 00:00:56,170
+estamos hablando si es correcto o es incorrecto,
+
+22
+00:00:56,170 --> 00:00:57,490
+depende de la solicitud,
+
+23
+00:00:58,130 --> 00:01:00,990
+tenemos un sensor de temperatura para saber si
+
+24
+00:01:00,990 --> 00:01:02,590
+el medicamento cumple las condiciones
+
+25
+00:01:02,590 --> 00:01:05,070
+necesarias,
+
+26
+00:01:05,670 --> 00:01:08,090
+tenemos un sensor ultrasónico que es el que
+
+27
+00:01:08,090 --> 00:01:10,690
+va a reconocer si un medicamento está próximo
+
+28
+00:01:10,690 --> 00:01:12,670
+a llegar a la habitación correspondiente,
+
+29
+00:01:13,870 --> 00:01:15,850
+dentro de las dos habitaciones encontramos dos
+
+30
+00:01:15,850 --> 00:01:19,230
+sensores infrarrojos que son los que reconocen el
+
+31
+00:01:19,230 --> 00:01:21,890
+lugar al que llegaron, o sea si llegaron
+
+32
+00:01:21,890 --> 00:01:24,140
+correctamente a cada habitación, Bueno, como parte
+
+33
+00:01:24,140 --> 00:01:25,260
+de las salidas de MEDTRACK,
+
+34
+00:01:25,720 --> 00:01:27,580
+tenemos en primer lugar el servomotor de
+
+35
+00:01:27,580 --> 00:01:29,920
+clasificación, que se acciona después de haber
+
+36
+00:01:29,920 --> 00:01:32,620
+medido la temperatura y humedad del medicamento,
+
+37
+00:01:33,140 --> 00:01:35,260
+es el que empuja el medicamento hacia la
+
+38
+00:01:35,260 --> 00:01:36,140
+banda transportadora.
+
+39
+00:01:36,740 --> 00:01:38,160
+Cuando la banda transportadora
+
+40
+00:01:38,700 --> 00:01:41,860
+lleva el medicamento hasta este punto, se acciona,
+
+41
+00:01:42,080 --> 00:01:44,840
+ya sea el servomotor 1 para la clasificación
+
+42
+00:01:44,840 --> 00:01:47,360
+en la habitación 1 o el servomotor para
+
+43
+00:01:47,360 --> 00:01:48,340
+el lado respectivamente.
+
+44
+00:01:49,020 --> 00:01:51,660
+Y si es un medicamento que no cumple
+
+45
+00:01:51,660 --> 00:01:54,100
+con las condiciones de temperatura o humedad o
+
+46
+00:01:54,100 --> 00:01:57,000
+no se lo solicitó, va directamente hacia la
+
+47
+00:01:57,000 --> 00:01:57,820
+caja de revisión.
+
+48
+00:01:58,380 --> 00:02:00,140
+Y en la caja de revisión será una
+
+49
+00:02:00,140 --> 00:02:02,900
+espera de 4 segundos para accionar el buzzer,
+
+50
+00:02:03,080 --> 00:02:05,120
+que es el que indica cuando un medicamento
+
+51
+00:02:05,120 --> 00:02:07,100
+no pasó el filtro correspondiente.
+
+52
+00:02:07,920 --> 00:02:10,900
+Como tercera salida, tenemos el motor DC, que
+
+53
+00:02:10,900 --> 00:02:13,023
+es el que acciona la banda transportadora.
+
+54
+00:02:13,043 --> 00:02:15,563
+En el dashboard también tenemos un gemelo digital
+
+55
+00:02:15,563 --> 00:02:18,303
+en 3D interactivo, el cual nos va a
+
+56
+00:02:18,303 --> 00:02:20,823
+reflejar en tiempo real el estado de nuestro
+
+57
+00:02:20,823 --> 00:02:21,683
+prototipo funcional.
+
+58
+00:02:22,343 --> 00:02:24,803
+Cuando nosotros acerquemos un medicamento al RFID
+
+59
+00:02:24,803 --> 00:02:27,603
+físico de nuestro prototipo, se hará reflejar acá
+
+60
+00:02:27,603 --> 00:02:29,943
+inmediatamente con su identificador y su color
+
+61
+00:02:29,943 --> 00:02:30,963
+correspondiente.
+
+62
+00:02:31,643 --> 00:02:33,323
+También se va a mostrar todo el proceso
+
+63
+00:02:33,323 --> 00:02:34,943
+que se va a hacer acá en físico
+
+64
+00:02:34,943 --> 00:02:35,653
+en el prototipo.
+
+65
+00:02:35,673 --> 00:02:38,513
+Como primera prueba vamos a enviar este medicamento
+
+66
+00:02:38,513 --> 00:02:40,973
+a Amoxicilina hacia la habitación número 1.
+
+67
+00:02:41,413 --> 00:02:44,353
+Para ello en Telegram tenemos este comando de
+
+68
+00:02:44,353 --> 00:02:46,853
+pedir una unidad de Amoxicilina y hacia la
+
+69
+00:02:46,853 --> 00:02:47,633
+habitación número 1.
+
+70
+00:02:48,053 --> 00:02:49,233
+Vamos a enviarlo,
+
+71
+00:02:50,793 --> 00:02:53,183
+lo confirmamos Vamos a proceder a escanear el
+
+72
+00:02:53,183 --> 00:02:55,063
+medicamento. Lo escaneamos,
+
+73
+00:02:55,923 --> 00:02:58,503
+aquí aparece el gemelo digital, lo ponemos en
+
+74
+00:02:58,503 --> 00:02:58,743
+posición
+
+75
+00:02:58,763 --> 00:03:02,263
+y
+
+76
+00:03:02,263 --> 00:03:03,703
+se dirija hacia la habitación número 2.
+
+77
+00:03:03,723 --> 00:03:06,723
+Ok, para nuestra segunda prueba, vamos a utilizar
+
+78
+00:03:06,723 --> 00:03:09,443
+el medicamento de la Loratadina y en este
+
+79
+00:03:09,443 --> 00:03:11,303
+caso vamos a utilizar la habitación 2.
+
+80
+00:03:11,683 --> 00:03:14,243
+Aquí podemos ver cómo se pone correctamente
+
+81
+00:03:14,243 --> 00:03:17,603
+y pasa
+
+82
+00:03:17,603 --> 00:03:20,760
+y salió. Podemos ver qué pasó por cada
+
+83
+00:03:20,760 --> 00:03:24,220
+estado correctamente y vemos
+
+84
+00:03:24,220 --> 00:03:27,180
+actualmente qué llegó y cuando pasó por el
+
+85
+00:03:27,180 --> 00:03:28,870
+ultrasónico y cuando llegó a la habitación.
+
+86
+00:03:28,890 --> 00:03:30,610
+Vamos a hacer una última prueba para un
+
+87
+00:03:30,610 --> 00:03:32,350
+medicamento que no se pidió, en este caso
+
+88
+00:03:32,350 --> 00:03:35,730
+vamos a pedirnos, con Amoxicilina, que no está
+
+89
+00:03:35,730 --> 00:03:37,550
+ningún pedido actualmente.
+
+90
+00:03:37,610 --> 00:03:40,350
+Entonces simplemente acercamos el RFID y se puede
+
+91
+00:03:40,350 --> 00:03:43,950
+evidenciar en la entrega y
+
+92
+00:03:43,950 --> 00:03:46,630
+pues este sigue derecho hasta revisión, no entro
+
+93
+00:03:46,630 --> 00:03:48,550
+en ninguna habitación y va a sonar el
+
+94
+00:03:48,550 --> 00:03:49,000
+buzzer.
+
+95
+00:03:49,410 --> 00:03:51,570
+También suena aquí en la simulación en el
+
+96
+00:03:51,570 --> 00:03:54,770
+gemelo digital y así podemos ver todas las
+
+97
+00:03:54,770 --> 00:03:57,557
+pruebas correspondientes. Acá por la parte del
+
+98
+00:03:57,557 --> 00:03:59,417
+monitor en vivo, lo que les había mostrado
+
+99
+00:03:59,417 --> 00:04:00,577
+de las salidas.
+
+100
+00:04:00,857 --> 00:04:02,577
+El estado en tiempo real de los actuadores,
+
+101
+00:04:02,717 --> 00:04:05,077
+de los sensores, del paquete que está actualmente
+
+102
+00:04:05,077 --> 00:04:07,597
+en estación y de las últimas inspecciones que
+
+103
+00:04:07,597 --> 00:04:08,337
+se han realizado.
+
+104
+00:04:08,597 --> 00:04:10,497
+Por ejemplo, acá tenemos la última prueba realizada
+
+105
+00:04:10,497 --> 00:04:13,137
+para revisión. Y en el panel de administración
+
+106
+00:04:13,137 --> 00:04:15,877
+ya tenemos como el apartado más lógico que
+
+107
+00:04:15,877 --> 00:04:18,977
+es los interruptores maestros, que es el bot
+
+108
+00:04:18,977 --> 00:04:20,957
+de telegram para activarlo, el sistema de
+
+109
+00:04:20,957 --> 00:04:24,237
+habilitación, y tenemos la conexión ESP32
+
+110
+00:04:24,237 --> 00:04:26,857
+muy importante para poder ajustar la telemetría
+
+111
+00:04:26,857 --> 00:04:29,217
+entre el prototipo funcional y el dashboard
+
+112
+00:04:29,217 --> 00:04:32,597
+interactivo. Y acá nos muestra el estado de
+
+113
+00:04:32,597 --> 00:04:36,057
+activación de la conexión entre el
+
+114
+00:04:36,057 --> 00:04:37,137
+ESP y el dashboard.
+
+115
+00:04:37,157 --> 00:04:40,397
+Bueno, eso fue todo nuestro proyecto, espero que
+
+116
+00:04:40,397 --> 00:04:43,117
+les haya gustado y que estén interesados en
+
+117
+00:04:43,117 --> 00:04:44,237
+nuestro prototipo funcional.
+
+118
+00:04:44,517 --> 00:04:44,997
+Muchas gracias.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="279.4" height="215.9" fill="#fff"/>
+<g transform="translate(44.700,22.950)">
+  <g fill="#e9eef0" stroke="none">
+    <path d="M45 0 L30 4 L30 41 L45 45 Z M145 0 L160 4 L160 41 L145 45 Z M45 125 L30 129 L30 166 L45 170 Z M145 125 L160 129 L160 166 L145 170 Z"/>
+  </g>
+  <g fill="#f2f4f5" stroke="none">
+    <rect x="45" y="45" width="100" height="80"/>
+    <rect x="45" y="0" width="100" height="45"/>
+    <rect x="45" y="125" width="100" height="45"/>
+    <rect x="0" y="45" width="45" height="80"/>
+    <rect x="145" y="45" width="45" height="80"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <rect x="45" y="0" width="100" height="10" fill="#0d9488"/>
+    <rect x="45" y="160" width="100" height="10" fill="#0d9488"/>
+
+    <text x="95" y="6.8" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#fff">MEDTRACK</text>
+    <text x="95" y="23" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#17232b">HABITACIÓN 02</text>
+    <text x="95" y="31" font-size="3.4" text-anchor="middle" fill="#52616a">RECEPCIÓN DE MEDICAMENTOS</text>
+    <text x="95" y="38" font-size="3.8" font-weight="bold" text-anchor="middle" fill="#0d9488">HAB-02</text>
+
+    <g transform="rotate(180 95 147.5)">
+      <text x="95" y="131.8" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#fff">MEDTRACK</text>
+      <text x="95" y="148" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#17232b">HABITACIÓN 02</text>
+      <text x="95" y="156" font-size="3.4" text-anchor="middle" fill="#52616a">RECEPCIÓN DE MEDICAMENTOS</text>
+      <text x="95" y="163" font-size="3.8" font-weight="bold" text-anchor="middle" fill="#0d9488">HAB-02</text>
+    </g>
+
+    <text x="18" y="85" font-size="4.0" font-weight="bold" text-anchor="middle" fill="#0d9488" transform="rotate(-90 18 85)">MEDTRACK</text>
+    <text x="27" y="85" font-size="4.8" font-weight="bold" text-anchor="middle" fill="#17232b" transform="rotate(-90 27 85)">HABITACIÓN 02</text>
+    <text x="34" y="85" font-size="3.4" text-anchor="middle" fill="#52616a" transform="rotate(-90 34 85)">HAB-02</text>
+
+    <text x="172" y="85" font-size="4.0" font-weight="bold" text-anchor="middle" fill="#0d9488" transform="rotate(90 172 85)">MEDTRACK</text>
+    <text x="163" y="85" font-size="4.8" font-weight="bold" text-anchor="middle" fill="#17232b" transform="rotate(90 163 85)">HABITACIÓN 02</text>
+    <text x="156" y="85" font-size="3.4" text-anchor="middle" fill="#52616a" transform="rotate(90 156 85)">HAB-02</text>
+
+    <text x="95" y="78" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#0d9488">MEDTRACK</text>
+    <text x="95" y="88" font-size="6.8" font-weight="bold" text-anchor="middle" fill="#17232b">HABITACIÓN 02</text>
+    <text x="95" y="96" font-size="3.8" font-weight="bold" text-anchor="middle" fill="#52616a">HAB-02</text>
+  </g>
+  <g fill="none" stroke="#0d9488" stroke-width=".65" stroke-dasharray="3 2">
+    <path d="M45 45 L145 45 M145 45 L145 125 M45 125 L145 125 M45 45 L45 125 M45 0 L45 45 M145 0 L145 45 M45 125 L45 170 M145 125 L145 170"/>
+  </g>
+  <g fill="none" stroke="#202a30" stroke-width=".9" stroke-linejoin="round">
+    <path d="M0 45 L45 45 L30 41 L30 4 L45 0 L145 0 L160 4 L160 41 L145 45 L190 45 L190 125 L145 125 L160 129 L160 166 L145 170 L45 170 L30 166 L30 129 L45 125 L0 125 Z"/>
+  </g>
+</g>
+</svg>

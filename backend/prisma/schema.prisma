@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  NURSE
+}
+
+enum RequestStatus {
+  PENDING
+  IN_TRANSIT
+  DELIVERED
+  REVIEW
+  CANCELLED
+}
+
+enum RequestSource {
+  WEB
+  TELEGRAM
+}
+
+enum InspectionStatus {
+  DELIVERED
+  REVIEW
+}
+
+enum InspectionReason {
+  TEMP_OUT_OF_RANGE
+  UNKNOWN_TAG
+  NOT_REQUESTED
+}
+
+model User {
+  id             Int          @id @default(autoincrement())
+  username       String       @unique
+  passwordHash   String
+  role           Role         @default(NURSE)
+  displayName    String
+  active         Boolean      @default(true)
+  telegramChatId String?      @unique
+  createdAt      DateTime     @default(now())
+  sessions       Session[]
+  requests       MedRequest[]
+}
+
+model Session {
+  id         String   @id
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  userAgent  String?
+
+  @@index([expiresAt])
+}
+
+model Medication {
+  id              Int          @id @default(autoincrement())
+  name            String
+  rfidTag         String       @unique
+  targetTempC     Float
+  tempToleranceC  Float
+  room            Int
+  stock           Int          @default(0)
+  active          Boolean      @default(true)
+  requests        MedRequest[]
+  inspections     Inspection[]
+}
+
+model MedRequest {
+  id            Int           @id @default(autoincrement())
+  medicationId  Int
+  medication    Medication    @relation(fields: [medicationId], references: [id])
+  requestedById Int
+  requestedBy   User          @relation(fields: [requestedById], references: [id])
+  quantity      Int
+  room          Int
+  status        RequestStatus @default(PENDING)
+  source        RequestSource @default(WEB)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  note          String?
+  inspections   Inspection[]
+
+  @@index([status, createdAt])
+}
+
+model Inspection {
+  id             Int               @id @default(autoincrement())
+  rfidTag        String
+  medicationId   Int?
+  medication     Medication?       @relation(fields: [medicationId], references: [id])
+  requestId      Int?
+  request        MedRequest?       @relation(fields: [requestId], references: [id])
+  tempC          Float
+  humidity       Float?
+  room           Int?
+  irConfirmed    Boolean           @default(false)
+  status         InspectionStatus
+  reason         InspectionReason?
+  createdAt      DateTime          @default(now())
+}
+
+model DeviceEvent {
+  id        Int      @id @default(autoincrement())
+  type      String
+  payload   Json
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value Json
+}

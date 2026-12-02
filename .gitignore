@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+
+# Environment & secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Logs & local debug artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.playwright-mcp/
+.lovable/
+
+# Large media files (hosted externally on YouTube — see Video/Link_video_medtrack.txt)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

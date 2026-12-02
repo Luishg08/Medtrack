@@ -1,0 +1,341 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * MEDTRACK 360 Design System — Apple visionOS Spatial Glass
+ */
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.125rem;
+  --radius-3xl: 2.5rem;
+  --radius-4xl: 3rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-temperature: var(--temperature);
+  --color-humidity: var(--humidity);
+  --color-room-1: var(--room-1);
+  --color-room-2: var(--room-2);
+  --color-panel: var(--panel);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1.375rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* visionOS Spatial Dark Glass Palette (Warm Cream #E8D8B8, zero white) */
+  --background: #0c0e13;
+  --foreground: #e8d8b8;
+  --card: rgba(16, 18, 23, 0.56);
+  --card-foreground: #e8d8b8;
+  --popover: rgba(24, 26, 32, 0.9);
+  --popover-foreground: #e8d8b8;
+  --panel: rgba(16, 18, 23, 0.56);
+  --primary: #0a84ff;
+  --primary-foreground: #f2e4c9;
+  --secondary: rgba(232, 216, 184, 0.1);
+  --secondary-foreground: #e8d8b8;
+  --muted: rgba(232, 216, 184, 0.08);
+  --muted-foreground: rgba(232, 216, 184, 0.62);
+  --accent: #0a84ff;
+  --accent-foreground: #f2e4c9;
+  --destructive: #ff453a;
+  --destructive-foreground: #f2e4c9;
+  --success: #30d158;
+  --warning: #ff9f0a;
+  --temperature: #ff9f0a;
+  --humidity: #64d2ff;
+  --room-1: #30d158;
+  --room-2: #64d2ff;
+  --border: rgba(232, 216, 184, 0.14);
+  --input: rgba(232, 216, 184, 0.16);
+  --ring: #0a84ff;
+  --chart-1: #0a84ff;
+  --chart-2: #30d158;
+  --chart-3: #ff9f0a;
+  --chart-4: #64d2ff;
+  --chart-5: #ff453a;
+  --sidebar: rgba(28, 30, 36, 0.62);
+  --sidebar-foreground: #e8d8b8;
+  --sidebar-primary: #0a84ff;
+  --sidebar-primary-foreground: #f2e4c9;
+  --sidebar-accent: rgba(232, 216, 184, 0.12);
+  --sidebar-accent-foreground: #e8d8b8;
+  --sidebar-border: rgba(232, 216, 184, 0.16);
+  --sidebar-ring: #0a84ff;
+
+  --gradient-ambient:
+    radial-gradient(960px 620px at 14% 16%, rgba(165, 110, 74, 0.24), transparent 62%),
+    radial-gradient(880px 580px at 84% 22%, rgba(56, 98, 158, 0.22), transparent 60%),
+    radial-gradient(900px 560px at 50% 92%, rgba(44, 62, 80, 0.28), transparent 65%),
+    linear-gradient(160deg, #171412 0%, #0d1017 50%, #090b10 100%);
+  --gradient-primary: linear-gradient(180deg, #1b8fff 0%, #0a84ff 100%);
+  --shadow-glow: 0 4px 14px rgba(10, 132, 255, 0.4);
+  --shadow-panel: inset 0 1px 0 0 rgba(232, 216, 184, 0.12), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    font-family: var(--font-sans);
+  }
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--gradient-ambient);
+    background-color: #0c0e13;
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@utility vision-ambient {
+  background: var(--gradient-ambient);
+  background-color: #0c0e13;
+}
+
+@utility vision-window {
+  border-radius: 22px;
+  background-color: rgba(28, 30, 36, 0.6);
+  backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+  @media (min-width: 640px) {
+    border-radius: 34px;
+  }
+}
+
+@utility vision-card {
+  border-radius: 22px;
+  background-color: rgba(16, 18, 23, 0.54);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(232, 216, 184, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(232, 216, 184, 0.08);
+  transition:
+    background-color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@utility panel {
+  border-radius: 22px;
+  background-color: rgba(16, 18, 23, 0.54);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(232, 216, 184, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(232, 216, 184, 0.08);
+}
+
+@utility panel-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #e8d8b8;
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility grid-backdrop {
+  background: radial-gradient(circle at 50% 45%, rgba(28, 36, 52, 0.55), rgba(10, 12, 18, 0.85));
+}
+
+@utility scene-label {
+  width: 16.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 216, 184, 0.2);
+  background-color: rgba(20, 22, 28, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: #e8d8b8;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  transform: translateY(-60%);
+}
+
+@utility scene-badge {
+  white-space: nowrap;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f2e4c9;
+  background-color: rgba(10, 132, 255, 0.88);
+  border: 1px solid rgba(232, 216, 184, 0.25);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.45);
+}
+
+@utility scene-badge-alert {
+  white-space: nowrap;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f2e4c9;
+  background-color: rgba(255, 69, 58, 0.9);
+  border: 1px solid rgba(232, 216, 184, 0.25);
+  box-shadow: 0 4px 14px rgba(255, 69, 58, 0.45);
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 1.4s var(--ease-in-out) infinite;
+}
+
+@utility animate-panel-enter {
+  animation: panel-enter 240ms var(--ease-out) both;
+}
+
+@utility interactive-row {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-row:hover {
+    transform: translateY(-1px);
+  }
+  .vision-card:hover {
+    background-color: rgba(16, 18, 23, 0.68);
+    border-color: rgba(232, 216, 184, 0.24);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vision-window,
+  .vision-card,
+  .panel {
+    background-color: #16181e;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot {
+    animation: none;
+  }
+  .animate-panel-enter {
+    animation-duration: 1ms;
+    transform: none !important;
+  }
+  .interactive-row,
+  .interactive-row:hover,
+  .interactive-row:active {
+    transition-duration: 0ms;
+    transform: none !important;
+  }
+}
